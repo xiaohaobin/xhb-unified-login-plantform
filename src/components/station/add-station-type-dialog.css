@@ -1,0 +1,110 @@
+.add-station-dialog {
+  --add-station-green: #22b35a;
+  --add-station-border: #e0e4e8;
+}
+
+.add-station-dialog__header {
+  padding-right: 28px;
+}
+
+.add-station-dialog__title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  color: #1a2332;
+  line-height: 1.35;
+}
+
+.add-station-dialog__hint {
+  margin: 8px 0 0;
+  font-size: 14px;
+  color: #90a4ae;
+  line-height: 1.45;
+}
+
+.add-station-dialog__list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.add-station-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  padding: 16px 18px;
+  border: 1px solid var(--add-station-border);
+  border-radius: 10px;
+  background: #fff;
+  cursor: pointer;
+  text-align: left;
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.add-station-card:hover {
+  border-color: #c5cdd3;
+}
+
+.add-station-card.is-selected {
+  border-color: var(--add-station-green);
+  box-shadow: 0 0 0 1px var(--add-station-green);
+}
+
+.add-station-card__icon {
+  width: 52px;
+  height: auto;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.add-station-card__body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.add-station-card__name {
+  font-size: 15px;
+  font-weight: 600;
+  color: #1a2332;
+  line-height: 1.35;
+}
+
+.add-station-card__desc {
+  font-size: 13px;
+  color: #90a4ae;
+  line-height: 1.45;
+}
+
+.add-station-card__check {
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--add-station-green);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 22px;
+  text-align: center;
+}
+
+.add-station-dialog__footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+.add-station-dialog__confirm {
+  --el-button-bg-color: var(--add-station-green);
+  --el-button-border-color: var(--add-station-green);
+  --el-button-hover-bg-color: #1fa052;
+  --el-button-hover-border-color: #1fa052;
+  --el-button-active-bg-color: #1a9449;
+  --el-button-active-border-color: #1a9449;
+}

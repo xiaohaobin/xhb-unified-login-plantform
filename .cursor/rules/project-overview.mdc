@@ -1,0 +1,27 @@
+---
+description: 统一登录平台项目总览与核心约定（始终生效）
+alwaysApply: true
+---
+
+# 项目总览
+
+户用 + 工商储统一登录平台（Web）。对齐 Shine 后端，提供统一登录/注册/找回密码、多语言、双源聚合电站列表，以及向户用/工商储子系统跳转。
+
+## 技术栈
+
+Vue 3 + TypeScript + Vite + Vue Router 4 + Pinia + vue-i18n 11 + Axios + Element Plus（`unplugin-auto-import` / `unplugin-vue-components`）。
+
+## 核心约定
+
+- 路径别名：`@` → `src/`
+- 环境变量以 `VITE_` 前缀声明，类型写在 `src/vite-env.d.ts`
+- 生产多区域：`build` / `build:global` / `build:china` / `build:australia` 分别加载 `.env.production` 与 `.env.production.*`（均为 production 构建）；`VITE_APP_REGION` 对应登录页区域下拉（`cn` / `global` / `australia`）
+- Token 存 `localStorage`（`ulp_access_token` 等），经 `src/utils/token.ts` 读写
+- 业务文案走 `vue-i18n`（`src/locales/*.json`），禁止硬编码用户可见中文/英文
+- 改 API / Store / 路由时保持「页面 → composable/store → api → http」分层，勿在视图内直接拼 axios
+- 无后端联调：`.env.development` 中 `VITE_USE_MOCK=true`；对接真机时设为 `false` 并配置 `.env.example` 中的变量
+- 构建前会执行 `npm run i18n:fetch`；勿手改被拉取覆盖的词条结构约定（见 `scripts/i18n/README.md`）
+
+## 回复语言
+
+与用户沟通默认使用简体中文。

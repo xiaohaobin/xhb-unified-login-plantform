@@ -1,0 +1,25 @@
+---
+description: 多语言、词条 key 与语言同步约定
+globs: src/{i18n,locales,composables}/**/*.{ts,json,vue}
+alwaysApply: false
+---
+
+# i18n 约定
+
+## 词条来源
+
+- 运行时消息：`src/locales/<locale>.json`（`import.meta.glob` 加载）
+- 构建/拉取：`npm run i18n:fetch`（`scripts/i18n/`），平台 `onlyKey` 用 `__` 转模块路径
+  - 例：`login__brand_panel_title` → `login.brand_panel_title`
+- 字面量 `@` / `{` / `}` 须写成 `{'@'}` 等；加载时已有 `escapeVueI18nMessageLiterals`
+
+## 使用方式
+
+- 组件内 `useI18n()` / `t('module.key')`
+- 语言切换走 `useLanguage()`：写 `ulp_locale`、cookie `language`，已登录则 `auth.updateLanguage`
+- 请求头 `content-language` 由 `http` 拦截器根据当前语言自动附加
+
+## 注意
+
+- 新增用户可见文案时同步更新词条（或走翻译平台模块），勿只改一处硬编码
+- 区域默认语言受 `VITE_APP_REGION`（`cn` | `global` | `australia`，与登录页下拉一致）影响，见 `src/utils/appRegion.ts` / `envLocale.ts`

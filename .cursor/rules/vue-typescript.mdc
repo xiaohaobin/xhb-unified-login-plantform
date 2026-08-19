@@ -1,0 +1,40 @@
+---
+description: Vue 3 + TypeScript 组件与代码组织约定
+globs: src/**/*.{vue,ts}
+alwaysApply: false
+---
+
+# Vue / TypeScript 约定
+
+## 组件与逻辑
+
+- 使用 `<script setup lang="ts">` 与 Composition API
+- 页面级逻辑优先抽到 `composables/` 或 `views/*/composables/`（如 `useLogin`）
+- 跨页面状态用 Pinia（`src/stores/`）；局部 UI 状态留在组件内
+- 路由组件使用懒加载：`() => import('@/views/...')`
+- 样式：页面/组件旁 colocated CSS（如 `login.css`、`station-list.css`），全局仅放 `src/style.css`
+
+## 类型与导入
+
+- 共享 DTO / 枚举放 `src/types/` 或对应 `src/api/*` 导出
+- 优先 `import type`；路径用 `@/`，避免过深相对路径
+- Element Plus 组件/图标可走自动导入；业务工具勿假设全局存在，显式 import
+
+## 示例
+
+```typescript
+// ❌ 视图里直接 axios
+await axios.post('/shine-user/login', body)
+
+// ✅ 经 api + store
+await authStore.login(username, password)
+```
+
+```typescript
+// ❌ 用 computed(() => !!getToken()) 判断登录（localStorage 无响应式）
+const isAuth = computed(() => !!getToken())
+
+// ✅ 使用 auth store 的 hasAccessToken / isAuthenticated
+const auth = useAuthStore()
+if (auth.isAuthenticated) { /* ... */ }
+```

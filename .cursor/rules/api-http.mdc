@@ -1,0 +1,41 @@
+---
+description: HTTP 封装、Shine 响应与鉴权拦截约定
+globs: src/api/**/*.ts
+alwaysApply: false
+---
+
+# API / HTTP 约定
+
+## 分层
+
+- `http.ts`：Axios 实例、Bearer、`content-language`、401 静默刷新
+- `shine.ts`：`ShineApiResponse`、`assertShineOk`、`isShineUnauthorized`
+- 业务模块（`auth.ts` / `station.ts` / `plant.ts` 等）：组请求、映射 DTO、处理 Mock
+
+## 响应与错误
+
+```typescript
+// ✅ 统一校验 Shine { code, message, data }
+const data = assertShineOk(res.data, '登录失败')
+
+// ❌ 直接信任 res.data 或忽略 code !== 200
+```
+
+- 业务失败抛 `ApiBusinessError`（`src/utils/apiError.ts`），UI 用 `getErrorMessage`
+- 密码等敏感字段按现有接口要求 MD5（`src/utils/md5.ts`），勿擅自改成明文
+
+## 鉴权选项
+
+- 默认附加 `Authorization: Bearer <token>`
+- 登录/验证码等公开接口传 `{ skipAuth: true }`
+- 勿对刷新接口再触发刷新循环；需要时设 `skipAuthRefresh`
+
+## Mock
+
+- 用 `import.meta.env.VITE_USE_MOCK === 'true'` 分支；Mock 数据结构须与真接口 DTO 一致
+
+## baseURL
+
+- 构建期默认：`VITE_API_BASE`（见 `http.ts`）
+- 可选运行时覆盖：启动时 `initHttpFromRuntimeConfig()` 读取根路径 `runtime-config.json` 的 `baseURL`
+- 本地 `npm run preview:dev-api` 会写入 `dist/runtime-config.json` 指向 `http://localhost:5173/api`；正式部署勿带 localhost 配置

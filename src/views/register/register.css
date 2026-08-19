@@ -1,0 +1,356 @@
+/* 注册页布局 + Element Plus 主题覆盖 */
+
+.register-page {
+  --reg-green: #bfdc9d;
+  --reg-green-dark: #7cb342;
+  --reg-border: #e0e0e0;
+  --reg-text: #333;
+  --reg-muted: rgba(0, 0, 0, 0.7);
+  --el-color-primary: #7cb342;
+  --el-color-primary-light-3: #9ccc65;
+  --el-color-primary-light-5: #aed581;
+  --el-color-primary-dark-2: #689f38;
+  min-height: 100vh;
+  background: #f5f5f5;
+  display: flex;
+  flex-direction: column;
+  padding: 0 16px 24px;
+}
+
+.register-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 16px;
+  background: #f5f5f5;
+}
+
+.logo-img {
+  height: 28px;
+  width: auto;
+  object-fit: contain;
+}
+
+.to-login {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--reg-text);
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+}
+.to-login:hover {
+  color: var(--reg-green-dark);
+}
+.to-login-ic {
+  width: 18px;
+  height: 18px;
+}
+
+.register-main {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  background: #fff;
+  border-radius: 12px;
+}
+
+.register-card {
+  width: min(560px, 100%);
+  padding: 36px 40px 40px;
+}
+
+.register-title {
+  margin: 0 0 28px;
+  text-align: center;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--reg-text);
+}
+
+.register-form :deep(.el-form-item) {
+  margin-bottom: 20px;
+}
+.register-form :deep(.el-form-item__label) {
+  padding: 0 0 8px;
+  line-height: 1.4;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--reg-muted);
+}
+.register-form :deep(.el-form-item.is-required:not(.is-no-asterisk) > .el-form-item__label::before) {
+  display: none;
+}
+.register-form :deep(.el-form-item__content) {
+  line-height: normal;
+}
+
+.req {
+  color: #e53935;
+  margin-right: 2px;
+}
+
+.system-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  width: 100%;
+}
+.system-row :deep(.el-checkbox) {
+  margin-right: 0;
+  height: auto;
+}
+
+.system-card-check.el-checkbox.is-bordered {
+  padding: 22px 16px 20px;
+}
+
+.system-card-check {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  border-radius: 10px !important;
+  border-color: var(--reg-border) !important;
+  background: #fff;
+  white-space: normal;
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+.system-card-check :deep(.el-checkbox__input) {
+  display: none;
+}
+.system-card-check :deep(.el-checkbox__label) {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding-left: 0;
+  width: 100%;
+  line-height: 1.35;
+  color: var(--reg-text);
+}
+.system-card-check.is-checked {
+  border-color: var(--reg-green-dark) !important;
+  box-shadow: 0 0 0 1px var(--reg-green-dark);
+}
+
+.system-check {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 1;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 1.5px solid var(--reg-green-dark);
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.system-check-mark {
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+  color: #fff;
+  opacity: 0;
+}
+.system-card-check.is-checked .system-check {
+  background: var(--reg-green-dark);
+  border-color: var(--reg-green-dark);
+}
+.system-card-check.is-checked .system-check-mark {
+  opacity: 1;
+}
+.system-img {
+  width: 48px;
+  height: 48px;
+  height: auto;
+  object-fit: contain;
+}
+.system-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--reg-text);
+  text-align: left;
+}
+.system-desc {
+  font-size: 11px;
+  line-height: 1.35;
+  color: var(--reg-muted);
+  text-align: left;
+}
+
+.country-select {
+  width: 100%;
+}
+.country-select :deep(.el-select__wrapper) {
+  min-height: 44px;
+  border-radius: 8px;
+  box-shadow: 0 0 0 1px var(--reg-border) inset;
+  background: #fff;
+  padding: 4px 14px;
+}
+.country-select :deep(.el-select__wrapper.is-focused) {
+  box-shadow: 0 0 0 1px var(--reg-green-dark) inset;
+}
+.country-select :deep(.el-select__placeholder),
+.country-select :deep(.el-select__selected-item) {
+  font-size: 14px;
+  color: var(--reg-text);
+}
+
+/* 仅下拉列表选中项文字色（popper 在 body，不影响输入框） */
+:global(.country-select-popper .el-select-dropdown__item.is-selected) {
+  color: #b7dd96;
+}
+
+.field-hint {
+  margin: 6px 0 0;
+  font-size: 12px;
+  color: var(--reg-muted);
+  line-height: 1.4;
+}
+
+.register-form :deep(.el-input__wrapper) {
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 0 0 1px var(--reg-border) inset;
+  padding: 4px 14px;
+  min-height: 44px;
+}
+.register-form :deep(.el-input__wrapper.is-focus) {
+  box-shadow: 0 0 0 1px var(--reg-green-dark) inset;
+}
+.register-form :deep(.el-input__inner) {
+  color: var(--reg-text);
+  font-size: 14px;
+}
+.register-form :deep(.el-input__inner::placeholder) {
+  color: #bbb;
+}
+
+.code-row {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  width: 100%;
+}
+.code-row > .code-field {
+  flex: 1;
+  min-width: 0;
+}
+.code-field {
+  margin-bottom: 20px !important;
+}
+/* el-button 根节点常不带 scoped 属性，需 :deep + !important */
+.register-form :deep(.el-button.code-btn) {
+  height: 44px;
+  width: auto;
+  min-width: 72px;
+  max-width: 100%;
+  padding: 0 14px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  background: #fff;
+  border-color: var(--reg-green) !important;
+  color: var(--reg-green) !important;
+}
+
+.register-form :deep(.el-button.code-btn:not(.is-disabled)) {
+  cursor: pointer !important;
+}
+
+.register-form :deep(.el-button.code-btn:not(.is-disabled):hover),
+.register-form :deep(.el-button.code-btn:not(.is-disabled):focus) {
+  cursor: pointer !important;
+  background: #a8d88f !important;
+  border-color: #a8d88f !important;
+  color: #fff !important;
+}
+
+.register-form :deep(.el-button.code-btn.is-disabled),
+.register-form :deep(.el-button.code-btn.is-disabled:hover) {
+  cursor: not-allowed !important;
+  opacity: 0.55;
+}
+
+.terms-item {
+  margin-bottom: 10px !important;
+}
+.terms-item :deep(.el-checkbox) {
+  align-items: flex-start;
+  height: auto;
+  white-space: normal;
+}
+.terms-item :deep(.el-checkbox__label) {
+  font-size: 13px;
+  color: var(--reg-muted);
+  line-height: 1.45;
+}
+.terms-text :deep(.el-link) {
+  font-size: 13px;
+  font-weight: 600;
+  vertical-align: baseline;
+}
+
+.form-error {
+  margin: 0 0 8px;
+  font-size: 13px;
+  color: #c62828;
+}
+.field-error {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: #c62828;
+}
+
+.register-form :deep(.el-button.register-submit) {
+  width: 100%;
+  height: 48px;
+  margin-top: 8px;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  background: var(--reg-green) !important;
+  border-color: var(--reg-green) !important;
+  color: #fff !important;
+}
+
+.register-form :deep(.el-button.register-submit:not(.is-disabled)) {
+  cursor: pointer !important;
+}
+
+.register-form :deep(.el-button.register-submit:not(.is-disabled):hover),
+.register-form :deep(.el-button.register-submit:not(.is-disabled):focus) {
+  cursor: pointer !important;
+  background: #a8d88f !important;
+  border-color: #a8d88f !important;
+  color: #fff !important;
+}
+
+.register-form :deep(.el-button.register-submit.is-disabled),
+.register-form :deep(.el-button.register-submit.is-disabled:hover) {
+  cursor: not-allowed !important;
+}
+
+@media (max-width: 520px) {
+  .register-card {
+    padding: 28px 20px 32px;
+  }
+  .system-row {
+    grid-template-columns: 1fr;
+  }
+  .code-row {
+    grid-template-columns: 1fr;
+  }
+}

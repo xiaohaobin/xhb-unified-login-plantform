@@ -1,0 +1,615 @@
+/* 登录页布局 + Element Plus 主题覆盖 */
+
+.page {
+  --login-card-max: 440px;
+  --login-input-bg: #f2f2f2;
+  --login-brand-green: #7cb342;
+  --login-btn-bg: #b7e19f;
+  --login-text: #4a4a4a;
+  --login-muted: rgba(0, 0, 0, 0.7);
+  --el-color-primary: #7cb342;
+  --el-color-primary-light-3: #9ccc65;
+  --el-color-primary-light-5: #aed581;
+  --el-color-primary-dark-2: #689f38;
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+  background-color: #263238;
+  display: flex;
+  flex-direction: column;
+}
+
+.bg-stack {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+.bg-layer {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  z-index: 1;
+  opacity: 1;
+  transition: opacity var(--login-bg-fade) ease-in-out;
+}
+.bg-layer.is-top {
+  z-index: 2;
+}
+.bg-layer.is-top.fade-out {
+  opacity: 0;
+}
+
+.top-bar {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24px clamp(20px, 4vw, 48px);
+  pointer-events: auto;
+  overflow: visible;
+}
+
+.logo-img {
+  display: block;
+  height: 32px;
+  width: auto;
+  object-fit: contain;
+}
+
+.top-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  position: relative;
+  z-index: 20;
+}
+
+/* el-select 下拉挂在此容器内（append-to），用 :deep 覆盖 EP 样式 */
+.top-select-popper-host {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  width: 0;
+  height: 0;
+  overflow: visible;
+  z-index: 3000;
+  pointer-events: none;
+}
+
+.top-select-popper-host :deep(.el-popper.is-light.el-select__popper) {
+  padding: 0 !important;
+  border: none !important;
+  background: rgb(255 255 255 / 92%) !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 6px 20px rgb(0 0 0 / 12%) !important;
+  border-radius: 10px;
+  pointer-events: auto;
+}
+
+.top-select-popper-host :deep(.el-select-dropdown) {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  border-radius: 10px;
+  --el-fill-color-light: rgb(111 186 44 / 12%);
+  --el-color-primary: #6fba2c;
+}
+
+.top-select-popper-host :deep(.el-select-dropdown__item) {
+  text-align: center;
+  font-size: 14px;
+  font-weight: 500;
+  color: #b5b5b5;
+  padding-left: 20px;
+  padding-right: 20px;
+}
+
+.top-select-popper-host :deep(.el-select-dropdown__item.is-hovering) {
+  background: rgb(111 186 44 / 12%) !important;
+  color: #6fba2c !important;
+}
+
+.top-select-popper-host :deep(.el-select-dropdown__item.is-selected) {
+  color: #b5b5b5 !important;
+  font-weight: 500;
+}
+
+.top-select-popper-host :deep(.el-select-dropdown__item.is-selected.is-hovering) {
+  background: rgb(111 186 44 / 12%) !important;
+  color: #6fba2c !important;
+}
+
+.top-select-popper-host :deep(.el-select-dropdown__item.is-hovering .el-icon),
+.top-select-popper-host :deep(.el-select-dropdown__item.is-selected.is-hovering .el-icon) {
+  color: #6fba2c !important;
+}
+
+.top-select {
+  width: 108px;
+}
+.top-select--lang {
+  width: min(200px, 42vw);
+}
+
+.card-wrap {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 24px clamp(36px, 10vw, 120px) 48px clamp(20px, 5vw, 72px);
+  position: relative;
+  z-index: 1;
+  pointer-events: none;
+}
+
+@media (max-width: 900px) {
+  .card-wrap {
+    justify-content: center;
+    padding: 16px 16px 32px;
+  }
+  .top-bar {
+    padding: 16px 18px;
+  }
+}
+
+.card {
+  width: min(var(--login-card-max), 100%);
+  background: #fff;
+  border-radius: 28px;
+  box-shadow: 0 10px 36px rgb(0 0 0 / 12%);
+  padding: 40px 36px 24px 36px;
+  pointer-events: auto;
+}
+
+.card-title {
+  margin: 0 0 32px;
+  text-align: center;
+  font-size: 22px;
+  font-weight: 700;
+  color: #3d3d3d;
+  letter-spacing: 0.01em;
+}
+
+.login-form :deep(.el-form-item) {
+  margin-bottom: 30px;
+}
+.login-form :deep(.el-form-item__label) {
+  display: none;
+}
+.login-form :deep(.el-form-item__content) {
+  line-height: normal;
+}
+
+.login-form :deep(.el-input__wrapper) {
+  background: var(--login-input-bg);
+  border-radius: 10px;
+  box-shadow: none;
+  padding: 4px 14px 4px 12px;
+  min-height: 48px;
+}
+.login-form :deep(.el-input__wrapper.is-focus) {
+  box-shadow: 0 0 0 1px rgb(124 179 66 / 45%) inset;
+}
+.login-form :deep(.el-input__inner) {
+  color: var(--login-text);
+  font-size: 14px;
+}
+.login-form :deep(.el-input__inner::placeholder) {
+  color: #b0b0b0;
+}
+.login-form :deep(.el-input__prefix) {
+  margin-right: 8px;
+}
+
+.field-icon {
+  display: block;
+  width: 20px;
+  height: 20px;
+  opacity: 0.8;
+}
+.field-icon-el {
+  font-size: 18px;
+  color: #6a6a6a;
+  opacity: 0.55;
+}
+
+.row-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 20px 0 40px;
+}
+.row-between :deep(.el-checkbox) {
+  height: auto;
+}
+.row-between :deep(.el-checkbox__label) {
+  font-size: 13px;
+  color: var(--login-muted);
+}
+.forgot-btn {
+  font-size: 14px;
+  color: var(--login-muted) !important;
+  padding: 0;
+}
+.forgot-btn:hover {
+  color: var(--login-brand-green) !important;
+}
+
+.terms-item {
+  margin-bottom: 20px !important;
+}
+.terms-item :deep(.el-checkbox) {
+  align-items: flex-start;
+  height: auto;
+  white-space: normal;
+}
+.terms-item :deep(.el-checkbox__label) {
+  font-size: 13px;
+  color: var(--login-muted);
+  line-height: 1.45;
+}
+.terms-text :deep(.el-link) {
+  font-size: 13px;
+  font-weight: 600;
+  vertical-align: baseline;
+}
+
+.form-error {
+  color: #c62828;
+  font-size: 13px;
+  margin: 0 0 12px;
+}
+
+.field-error {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: #c62828;
+}
+
+.login-submit {
+  width: 100%;
+  height: 48px;
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  background: var(--login-btn-bg) !important;
+  border-color: var(--login-btn-bg) !important;
+}
+.login-submit:hover,
+.login-submit:focus {
+  background: #a8d88f !important;
+  border-color: #a8d88f !important;
+}
+.login-submit.sub-primary {
+  margin: 32px 0 80px 0;
+}
+
+.sub-panel-head {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 28px;
+  min-height: 28px;
+}
+
+.sub-panel-head .sub-back {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  margin: 0 !important;
+}
+
+.sub-panel-title {
+  margin: 0;
+  text-align: center;
+  font-size: 20px;
+  font-weight: 700;
+  color: rgba(0, 0, 0, 0.7);
+  line-height: 1.35;
+}
+
+.sub-back {
+  padding: 0 !important;
+  height: auto !important;
+  line-height: 1;
+  color: #2a2a2a !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+.sub-back-arrow {
+  display: block;
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+}
+
+.sub-code-row {
+  display: grid;
+  grid-template-columns: 1fr 150px;
+  gap: 16px;
+  align-items: flex-start;
+  margin-bottom: 60px;
+}
+.sub-code-field {
+  margin-bottom: 0 !important;
+}
+.sub-code-btn {
+  height: 48px;
+  width: 100%;
+  border-radius: 8px;
+  font-weight: 600;
+  background: var(--login-btn-bg) !important;
+  border-color: var(--login-btn-bg) !important;
+}
+.sub-code-btn:hover {
+  background: #a8d88f !important;
+  border-color: #a8d88f !important;
+}
+
+.register-line {
+  margin: 22px 0 40px;
+  text-align: center;
+  font-size: 14px;
+  color: var(--login-muted);
+}
+.register-link {
+  color: var(--login-brand-green);
+  font-weight: 600;
+  text-decoration: none;
+}
+.register-link:hover {
+  text-decoration: underline;
+}
+
+.card :deep(.el-divider__text) {
+  font-size: 13px;
+  color: #b5b5b5;
+  background: #fff;
+}
+
+.alt-login {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 32px;
+  margin-top: 8px;
+}
+.alt-btn {
+  width: 60px;
+  height: 60px;
+  padding: 6px;
+  border: none;
+  background: transparent !important;
+}
+.alt-btn img {
+  display: block;
+  width: 48px;
+  height: auto;
+}
+.alt-btn:hover {
+  opacity: 0.88;
+}
+
+/* 顶栏 el-select 毛玻璃 */
+.top-select :deep(.el-select__wrapper) {
+  background: rgb(255 255 255 / 10%);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-radius: 10px;
+  box-shadow: 0 1px 4px rgb(0 0 0 / 5%);
+  min-height: 36px;
+  padding: 5px 12px;
+}
+.top-select :deep(.el-select__wrapper.is-focused) {
+  box-shadow: 0 1px 4px rgb(0 0 0 / 5%);
+}
+.top-select :deep(.el-select__placeholder),
+.top-select :deep(.el-select__selected-item) {
+  color: #2a2a2a;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+/* 下拉箭头：默认浅灰在背景图上几乎看不见 */
+.top-select :deep(.el-select__suffix) {
+  color: #2a2a2a;
+}
+.top-select :deep(.el-select__caret) {
+  color: #2a2a2a;
+  font-size: 14px;
+}
+.top-select :deep(.el-select__caret svg) {
+  color: currentColor;
+}
+.top-select :deep(.el-select__wrapper.is-focused .el-select__caret) {
+  color: #1a1a1a;
+}
+
+.account-picker {
+  padding-top: 4px;
+}
+
+.account-picker-head {
+  margin-bottom: 40px;
+}
+
+.account-picker-hint {
+  margin: 0 0 24px;
+  font-size: 14px;
+  color: var(--login-muted);
+  line-height: 1.55;
+}
+
+.account-picker-list {
+  list-style: none;
+  margin: 0 0 28px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.account-picker-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border: 0.5px solid rgba(0, 0, 0, 0.06);
+  border-radius: 10px;
+  background: #fff;
+  cursor: pointer;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.account-picker-item.is-selected {
+  border-color: #6fba2c;
+  box-shadow: 0 0 0 1px #6fba2c;
+}
+
+.account-picker-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+  background: #e0e0e0;
+}
+
+.account-picker-name {
+  flex: 1;
+  min-width: 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: #333;
+}
+
+.account-picker-check {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.account-picker-submit {
+  width: 100%;
+  margin-bottom: 24px;
+  background: #6fba2c !important;
+  border-color: #6fba2c !important;
+}
+
+.account-picker-submit:hover,
+.account-picker-submit:focus {
+  background: #5fa824 !important;
+  border-color: #5fa824 !important;
+}
+
+/* 未勾选协议时，点击邮箱/手机登录 */
+.terms-tip-dialog :deep(.el-dialog) {
+  border-radius: 12px;
+  padding: 0;
+  overflow: hidden;
+}
+
+.terms-tip-dialog :deep(.el-dialog__header) {
+  margin: 0;
+  padding: 20px 24px 0;
+}
+
+.terms-tip-dialog :deep(.el-dialog__body) {
+  padding: 16px 24px 8px;
+}
+
+.terms-tip-dialog :deep(.el-dialog__footer) {
+  padding: 12px 24px 20px;
+  border-top: 1px solid #eee;
+}
+
+.terms-tip-dialog__head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.terms-tip-dialog__icon {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #ff9800;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 18px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.terms-tip-dialog__title {
+  font-size: 16px;
+  font-weight: 700;
+  color: #1a1a1a;
+}
+
+.terms-tip-dialog__body {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #666;
+}
+
+.terms-tip-dialog__body :deep(.el-link) {
+  font-size: 14px;
+  font-weight: 600;
+  color: #6fba2c;
+  vertical-align: baseline;
+}
+
+.terms-tip-dialog__footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+.terms-tip-dialog__btn {
+  min-width: 72px;
+  height: 36px;
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+/*
+ * 拒绝按钮：勿用「.terms-tip-dialog :deep(...)」——弹窗 append-to-body 时
+ * .terms-tip-dialog 在 EP 根节点上常无 scoped 属性，整条选择器不生效，hover 仍走 EP 主题蓝。
+ * 按钮在组件 slot 内，直接命中 .terms-tip-dialog__btn--ghost 即可。
+ */
+:deep(.el-button.terms-tip-dialog__btn--ghost) {
+  --el-button-bg-color: #fff;
+  --el-button-border-color: #D6D6D6;
+  --el-button-text-color: rgba(0, 0, 0, 0.7);
+}
+
+:deep(.el-button.terms-tip-dialog__btn--ghost:hover),
+:deep(.el-button.terms-tip-dialog__btn--ghost:focus),
+:deep(.el-button.terms-tip-dialog__btn--ghost:focus-visible),
+:deep(.el-button.terms-tip-dialog__btn--ghost:active) {
+  color: rgba(0, 0, 0, 0.7)!important;
+  background-color: #fff !important;
+  border-color: #D6D6D6 !important;
+}
+
+:deep(.el-button.terms-tip-dialog__btn--primary) {
+  --el-button-bg-color: #6fba2c;
+  --el-button-border-color: #6fba2c;
+  --el-button-hover-bg-color: #5fa824;
+  --el-button-hover-border-color: #5fa824;
+}
